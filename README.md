@@ -169,6 +169,7 @@ To host your own copy on GitHub Pages:
 
 **Mohanraj V**  
 - GitHub: [@mohanraj9342](https://github.com/mohanraj9342)  
+- Email: [mohanrajvelayutham08@gmail.com](mailto:mohanrajvelayutham08@gmail.com)  
 - Project: [fake_review_detector](https://github.com/mohanraj9342/fake_review_detector)
 
 ---

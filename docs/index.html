@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VeriText Forensics | AI Fake Product Review Detector</title>
+  <meta name="description" content="State-of-the-art NLP forensic system that detects fake, incentivized, and deceptive product reviews directly in your browser. Powered by TF-IDF & Logistic Regression trained on 50,000 Amazon reviews.">
+  <meta name="keywords" content="fake review detector, nlp review analysis, machine learning e-commerce, amazon review authenticator, client-side ml">
+  <meta name="author" content="Mohanraj V">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VeriText Forensics | AI Fake Product Review Detector">
+  <meta property="og:description" content="Detect fake, synthetic, and incentivized Amazon reviews instantly in your browser. 100% client-side privacy, zero server delay.">
+  <meta property="og:url" content="https://mohanraj9342.github.io/fake_review_detector/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <!-- Ambient Cyber Background -->
+  <div class="cyber-bg">
+    <div class="cyber-grid"></div>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Navigation Header -->
+    <header class="nav-bar">
+      <div class="brand-wrapper">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>VeriText <span>Forensics</span></h1>
+          <span class="brand-badge">IN-BROWSER ML ENGINE</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="modalToggle" class="nav-btn" title="Inspect Model Architecture & Coefficients">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h10"/>
+          </svg>
+          <span>Model Specs</span>
+        </button>
+        <a href="https://github.com/mohanraj9342/fake_review_detector" target="_blank" rel="noopener noreferrer" class="nav-btn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero Header -->
+    <section class="hero-section">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span>100% Client-Side In-Browser NLP &bull; Zero Server Latency</span>
+      </div>
+      <h2 class="hero-title">
+        Detect Deceptive Reviews with <span class="gradient-text">Textual Forensics</span>
+      </h2>
+      <p class="hero-desc">
+        Evaluate Amazon product feedback against 10,000 linguistic n-grams trained on 50,000 reviews. 
+        Uncover synthetic hyperbole, incentivized bot spam, and genuine buyer sentiment in milliseconds.
+      </p>
+
+      <!-- Telemetry Strip -->
+      <div class="telemetry-strip">
+        <div class="telemetry-item">
+          <span>Dataset:</span> <strong>50,000 Reviews</strong>
+        </div>
+        <div class="telemetry-item">
+          <span>Features:</span> <strong>10,000 N-Grams</strong>
+        </div>
+        <div class="telemetry-item">
+          <span>Test Accuracy:</span> <strong>72.72%</strong>
+        </div>
+        <div class="telemetry-item">
+          <span>ROC-AUC:</span> <strong>0.7971</strong>
+        </div>
+        <div class="telemetry-item">
+          <span>Privacy:</span> <strong>100% On-Device</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample Presets Deck -->
+    <section class="sample-deck-section">
+      <div class="deck-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        <span>Test with Curated Amazon Case Studies</span>
+      </div>
+      <div class="sample-pills-row">
+        <button class="sample-pill" data-sample="sample1" id="sample1Btn">
+          <span class="tag-fake">BOT SPAM</span>
+          <span>Hyperbolic Praise & Over-enthusiasm</span>
+        </button>
+        <button class="sample-pill" data-sample="sample2" id="sample2Btn">
+          <span class="tag-genuine">GENUINE</span>
+          <span>Blender 3-Month Balanced Test</span>
+        </button>
+        <button class="sample-pill" data-sample="sample3" id="sample3Btn">
+          <span class="tag-fake">DECEPTIVE</span>
+          <span>Incentivized Seller Review</span>
+        </button>
+        <button class="sample-pill" data-sample="sample4" id="sample4Btn">
+          <span class="tag-genuine">GENUINE</span>
+          <span>Critical Grounded Buyer Feedback</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Working Grid -->
+    <main class="main-grid">
+      <!-- Left Column: Input Terminal -->
+      <section class="card-terminal">
+        <div class="terminal-header">
+          <div class="terminal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Review Input Console</span>
+          </div>
+          <div class="terminal-controls">
+            <span id="wordCounter">0 words</span>
+            &bull;
+            <span id="charCounter">0 chars</span>
+          </div>
+        </div>
+
+        <div class="textarea-wrapper">
+          <textarea 
+            id="reviewInput" 
+            class="review-textarea" 
+            placeholder="Paste any product review or title + review body here to inspect for authenticity..."
+            rows="8"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="action-bar">
+          <button id="analyzeBtn" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <span>Analyze Review</span>
+          </button>
+          <button id="clearBtn" class="btn-secondary" title="Clear Text Area">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <span>Clear</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Column: Results Terminal -->
+      <section class="card-results" id="resultsSection">
+        <!-- Empty State -->
+        <div id="emptyState" class="empty-state hidden">
+          <svg class="empty-radar-icon" viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="m12 12 5-5"/>
+            <path d="M12 2a10 10 0 0 1 10 10"/>
+          </svg>
+          <h3>Awaiting Input</h3>
+          <p>Paste a product review on the left or select a case study above to generate real-time NLP forensic diagnostics.</p>
+        </div>
+
+        <!-- Results Display -->
+        <div id="resultsContainer" class="results-content">
+          <!-- Verdict Banner -->
+          <div id="verdictBanner" class="verdict-banner verdict-fake">
+            <div id="verdictIcon" class="verdict-icon-wrap">
+              <!-- Rendered dynamically -->
+            </div>
+            <div class="verdict-info">
+              <h2 id="verdictTitle">HIGH RISK: DECEPTIVE REVIEW</h2>
+              <p id="verdictSubtitle">NLP patterns indicate synthetic, incentivized, or manipulative language.</p>
+            </div>
+            <div class="confidence-chip">
+              <div class="chip-label">Confidence</div>
+              <div class="chip-val" id="confidenceScore">81.3%</div>
+            </div>
+          </div>
+
+          <!-- Dual Spectrum Probability Bar -->
+          <div class="probability-meter-section">
+            <div class="meter-header">
+              <span class="genuine-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>Authentic Probability: <strong id="genuinePctLabel">18.7%</strong></span>
+              </span>
+              <span class="fake-text">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Deceptive Probability: <strong id="fakePctLabel">81.3%</strong></span>
+              </span>
+            </div>
+            <div class="meter-track">
+              <div id="genuineBar" class="meter-fill-genuine" style="width: 18.7%;"></div>
+              <div id="fakeBar" class="meter-fill-fake" style="width: 81.3%;"></div>
+            </div>
+          </div>
+
+          <!-- X-Ray Token Attribution Heatmap -->
+          <div class="section-panel">
+            <div class="section-panel-header">
+              <div class="section-panel-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h20"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6"/><path d="M12 2v20"/></svg>
+                <span>X-Ray Token Attribution (Influential N-Grams)</span>
+              </div>
+              <span class="text-muted small">Hover tokens for weight</span>
+            </div>
+            <div id="tokenHeatmap" class="token-heatmap-container">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+
+          <!-- 4-Grid Forensic Signals Matrix -->
+          <div class="section-panel">
+            <div class="section-panel-header">
+              <div class="section-panel-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                <span>Forensic Linguistic Signals</span>
+              </div>
+            </div>
+            <div class="signals-grid">
+              <div class="signal-box">
+                <div class="signal-top">
+                  <span>Superlative & Hyperbole</span>
+                  <span id="hyperboleVal" class="signal-val">70%</span>
+                </div>
+                <div class="signal-track">
+                  <div id="hyperboleBar" class="signal-bar" style="width: 70%;"></div>
+                </div>
+              </div>
+              <div class="signal-box">
+                <div class="signal-top">
+                  <span>Concrete Specificity</span>
+                  <span id="specificityVal" class="signal-val">20%</span>
+                </div>
+                <div class="signal-track">
+                  <div id="specificityBar" class="signal-bar" style="width: 20%;"></div>
+                </div>
+              </div>
+              <div class="signal-box">
+                <div class="signal-top">
+                  <span>Urgency & Caps Rhythm</span>
+                  <span id="urgencyVal" class="signal-val">85%</span>
+                </div>
+                <div class="signal-track">
+                  <div id="urgencyBar" class="signal-bar" style="width: 85%;"></div>
+                </div>
+              </div>
+              <div class="signal-box">
+                <div class="signal-top">
+                  <span>Lexical Diversity (TTR)</span>
+                  <span id="diversityVal" class="signal-val">64%</span>
+                </div>
+                <div class="signal-track">
+                  <div id="diversityBar" class="signal-bar" style="width: 64%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Features Impact -->
+          <div class="section-panel">
+            <div class="section-panel-header">
+              <div class="section-panel-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Dominant Predictive Vocabulary</span>
+              </div>
+              <button id="copyReportBtn" class="nav-btn" style="padding: 4px 10px; font-size: 0.75rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy Audit Report</span>
+              </button>
+            </div>
+            <div id="activeFeaturesList" class="features-list">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Model Architecture Modal -->
+    <div id="archModal" class="modal-wrapper hidden">
+      <div id="modalBackdrop" class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Model Architecture &amp; Top Predictive Signals</h2>
+          <button id="closeModalBtn" class="btn-close" aria-label="Close Modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+
+        <div class="arch-formula-box">
+          <div><strong>Mathematical Pipeline:</strong></div>
+          <div>1. Preprocessing: case-fold &rarr; strip punctuation &rarr; regex digit removal &rarr; 198 NLTK stopwords</div>
+          <div>2. TF-IDF Representation: sublinear_tf = 1 + ln(tf), ngram_range = (1, 2), L2 normalized</div>
+          <div>3. Linear Logit: z = &sum; (w_i &times; x_i) + b &nbsp;&nbsp;&bull;&nbsp;&nbsp; Intercept (b) = +0.1379</div>
+          <div>4. Sigmoid Probability: P(Fake) = 1 / (1 + e<sup>-z</sup>) &nbsp;&nbsp;&bull;&nbsp;&nbsp; P(Genuine) = 1 - P(Fake)</div>
+        </div>
+
+        <div class="arch-tables-grid">
+          <div class="feature-table-wrap">
+            <h4 class="text-coral">Top Deceptive Indicators (+Weight)</h4>
+            <table class="arch-table">
+              <thead>
+                <tr><th>#</th><th>N-Gram</th><th>Weight</th><th>IDF</th></tr>
+              </thead>
+              <tbody id="topFakeTermsList">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="feature-table-wrap">
+            <h4 class="text-mint">Top Authentic Indicators (-Weight)</h4>
+            <table class="arch-table">
+              <thead>
+                <tr><th>#</th><th>N-Gram</th><th>Weight</th><th>IDF</th></tr>
+              </thead>
+              <tbody id="topGenuineTermsList">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 4rem; text-align: center; border-top: 1px solid var(--border-subtle); padding-top: 2rem; color: #64748b; font-size: 0.85rem;">
+      <p style="margin-bottom: 0.5rem;">
+        Developed by <strong style="color: #e2e8f0;">Mohanraj V</strong> &bull; Supervised Binary NLP Classification on 50,000 Amazon Reviews
+      </p>
+      <p style="font-size: 0.78rem; color: #475569;">
+        Powered by scikit-learn Logistic Regression ported to 100% Client-Side In-Browser Inference.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./js/detector.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+import os
 import re
 import string
 import pickle
@@ -24,9 +25,11 @@ def clean_text(text: str) -> str:
 
 @st.cache_resource(show_spinner=False)
 def load_artifacts():
-    with open("best_model.pkl", "rb") as f:
+    model_path = "models/best_model.pkl" if os.path.exists("models/best_model.pkl") else "best_model.pkl"
+    vectorizer_path = "models/tfidf_vectorizer.pkl" if os.path.exists("models/tfidf_vectorizer.pkl") else "tfidf_vectorizer.pkl"
+    with open(model_path, "rb") as f:
         model = pickle.load(f)
-    with open("tfidf_vectorizer.pkl", "rb") as f:
+    with open(vectorizer_path, "rb") as f:
         vectorizer = pickle.load(f)
     return model, vectorizer
 
